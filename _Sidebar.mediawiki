@@ -1,13 +1,13 @@
 '''Contents'''
 * [[Home | Client-Go Wiki]]
 
-* Basic Operations
+* '''Basic Operations'''
 ** [[RawKV | Raw KV ]]
 ** [[Error-Handling | Error Handling]]
 ** [[Logging | Logging]]
 
-* Configurations
+* '''Configurations'''
 ** [[Configuration-Overview | Configuration Overview]]
 
-* Utilities
+* '''Utilities'''
 ** [[Failpoint | Failpoint]]
