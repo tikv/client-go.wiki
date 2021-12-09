@@ -1,4 +1,4 @@
-# Transactional API
+# Basic Transactional API
 
 The `txnkv` package provides a transactional API against TiKV cluster.
 
@@ -79,6 +79,8 @@ for _, k := range keys {
 
 All key-value records are logically arranged in sorted order in TiKV. The iterators allow applications to do range scans on TiKV. The iterator yields records in the range `[start, end)`. Start key and end key are arbitrary bytes. `Nil` key stands for "" when used as start key, and stands for `+inf` when used as end key. 
 
+Like `Get` and `BatchGet`, if the transaction has buffered writes, the iterator will read the data in the `MemBuffer` first.
+
 ```go
 iter, err := txn.Iter(start, end)
 if err != nil {
@@ -94,5 +96,11 @@ for iter.Valid() {
 }
 // ... iteration stops ...
 ```
+
+`IterReverse` also creates an iterator instance, but it iterates in reverse order. Note in particular that the end key is exclusive. That is, the first record returned by iterator is the last record in the range `[start, end)`.
+
+## Writes
+
+
 
 ## Committing or Rolling Back A Transaction

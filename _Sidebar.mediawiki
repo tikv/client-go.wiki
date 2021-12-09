@@ -1,6 +1,15 @@
 '''Contents'''
 * [[Home | Client-Go Wiki]]
 
+* [[TxnKV | Transactional API]]
+** [[TxnKV-Basic | Basic Operations]]
+** [[TxnKV-Advanced | Advanced Operations]]
+** [[Pessimistic-Lock | Pessimistic Lock]]
+
+* [[RawKV | RawKV API]]
+** [[RawKV-Basic | Basic Operations]]
+** [[RawKV-Advanced | Advanced Operations]]
+
 * '''Basic Operations'''
 ** [[TxnKV | Transactional API]]
 ** [[RawKV | RawKV API]]
