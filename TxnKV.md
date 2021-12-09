@@ -77,4 +77,22 @@ for _, k := range keys {
 }
 ```
 
+All key-value records are logically arranged in sorted order in TiKV. The iterators allow applications to do range scans on TiKV. The iterator yields records in the range `[start, end)`. Start key and end key are arbitrary bytes. `Nil` key stands for "" when used as start key, and stands for `+inf` when used as end key. 
+
+```go
+iter, err := txn.Iter(start, end)
+if err != nil {
+    // ... handle error ...
+}
+defer iter.Close()
+for iter.Valid() {
+    k, v := iter.Key(), iter.Value()
+    // ... handle record k:v
+    if err := iter.Next(); err != nil {
+        // ... handle error ...
+    }
+}
+// ... iteration stops ...
+```
+
 ## Committing or Rolling Back A Transaction
