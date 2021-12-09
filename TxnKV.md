@@ -22,7 +22,7 @@ Example:
 // ... create a client as described above ...
 // ... do something with the client ...
 if err := client.Close(); err != nil {
-    ... handle error ...
+    // ... handle error ...
 }
 ```
 
@@ -33,13 +33,48 @@ When using the transactional API, almost all read and write operations are done 
 ```go
 txn, err := client.Begin(opts...)
 if err != nil {
-    ... handle error ...
+    // ... handle error ...
 }
-... use txn for read and write ...
+// ... use txn for read and write ...
 ```
 
 The `Begin` process gets a timestamp from PD as the `StartTS` of the transaction and does some necessary initialization of the transaction object, such as allocating `MemBuffer` for buffering subsequent writes.
 
 `Begin` currently supports two options. `WithTxnScope` is used to specify the scope of the transaction, for more details please refer to [[Transaction Scopes]]. `WithStartTS` is used to specify the `StartTS` of the transaction, this option is usually used to create read-only transactions that read historical versions.
+
+## Reads
+
+`TxnKV` provides `Get`, `BatchGet`, `Iter` and `IterReverse` methods to query TiKV.
+
+`Get` retrives a key-value record from TiKV. If this transaction has buffered (pending commit) writes, `Get` will read the data in the `MemBuffer` first. Specially, `Get` returns `ErrNotExists` if there is a buffered delete operation for this record.
+
+```go
+import tikverr "github.com/tikv/client-go/v2/error"
+
+v, err := txn.Get(context.TODO(), []byte("foo"))
+if tikverr.IsErrNotFound(err) {
+    // ... handle not found ...
+}
+if err != nil {
+    // ... handle other errors ...
+}
+// ... handle value v ...
+```
+
+When reading multiple keys from TiKV, `BatchGet` can be used. It returns a key-value map, and when a key does not exist, it does not appear in the map.
+
+```go
+values, err := txn.BatchGet(context.TODO(), keys)
+if err != nil {
+    // ... handle error ...
+}
+for _, k := range keys {
+    if v, ok := values[string(k)]; ok {
+        // ... handle record k:v ...
+    } else {
+        // ... k does not exist ...
+    }
+}
+```
 
 ## Committing or Rolling Back A Transaction
