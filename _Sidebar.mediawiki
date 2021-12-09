@@ -2,12 +2,13 @@
 * [[Home | Client-Go Wiki]]
 
 * '''Basic Operations'''
-** [[RawKV | Raw KV ]]
-** [[Error-Handling | Error Handling]]
-** [[Logging | Logging]]
+** [[TxnKV | Transactional API]]
+** [[RawKV | RawKV API]]
 
 * '''Configurations'''
 ** [[Configuration-Overview | Configuration Overview]]
 
 * '''Utilities'''
+** [[Error-Handling | Error Handling]]
+** [[Logging | Logging]]
 ** [[Failpoint | Failpoint]]
