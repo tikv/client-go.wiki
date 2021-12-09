@@ -5,14 +5,12 @@
 ** [[TxnKV-Basic | Basic Operations]]
 ** [[TxnKV-Advanced | Advanced Operations]]
 ** [[Pessimistic-Lock | Pessimistic Lock]]
+** [[GC | Garbage Collection]]
+** [[Lock-Resolver | Lock Resolver]]
 
 * [[RawKV | RawKV API]]
 ** [[RawKV-Basic | Basic Operations]]
 ** [[RawKV-Advanced | Advanced Operations]]
-
-* '''Basic Operations'''
-** [[TxnKV | Transactional API]]
-** [[RawKV | RawKV API]]
 
 * '''Configurations'''
 ** [[Configuration-Overview | Configuration Overview]]
