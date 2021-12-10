@@ -9,3 +9,5 @@
 ## Casual Consistency
 
 ## Transaction Scopes
+
+## Delete Range

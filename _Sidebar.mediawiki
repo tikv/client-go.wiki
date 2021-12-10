@@ -7,6 +7,7 @@
 ** [[Pessimistic-Lock | Pessimistic Lock]]
 ** [[GC | Garbage Collection]]
 ** [[Lock-Resolver | Lock Resolver]]
+** [[Timestamps | Timestamps]]
 
 * '''RawKV API'''
 ** [[RawKV-Basic | Basic Operations]]

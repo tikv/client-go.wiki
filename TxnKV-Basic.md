@@ -128,3 +128,26 @@ if err := txn.Commit(context.TODO()); err != nil {
 }
 // ... commit success ...
 ```
+
+## Snapshots (Read-Only Transactions)
+
+If you want to create a read-only transaction, you can use `GetSnapshot` method to create a snapshot. A `Snapshot` is more lightweight than a transaction. It does not have an embeded `MemBuffer` and all reads are done directly from TiKV.
+
+```go
+ts, err := client.CurrentTimestamp("global")
+if err != nil {
+    // ... handle error ...
+}
+snapshot, err := client.GetSnapshot(ts)
+if err != nil {
+    // ... handle error ...
+}
+v, err := snapshot.Get(context.TODO(), []byte("foo"))
+// ... handle Get result ...
+```
+
+`Snapshot` can also be extracted from a existed transaction.
+```go
+snapshot := txn.GetSnapshot()
+// ... use snapshot ...
+```
