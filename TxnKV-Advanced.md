@@ -1,10 +1,69 @@
 # Advanced Transactional API
 
-## Transaction Priority
-
 ## Asynchronous Commit
 
-## One PC
+Normally, client must wait for the commit to complete in two phases (2PC) synchronously. If the application is very latency sensitive and the transaction does not involve many keys, consider turning on the async commit option.
+
+When async commit is used, the transaction will return a successful commit to the application as soon as the first stage of Prewrite is completed, so there is less latency. The cost is that if a failure is encountered, the transaction is more costly to recover.
+
+Note that if async commit is enabled for transactions that involve too many keys, synchronous commit may still be used. It depends on whether the number of keys is smaller than the `asyncCommit.KeysLimit` configuration (default is 256).
+
+Example:
+
+```go
+txn.SetEnableAsyncCommit(true)
+```
+
+## 1PC
+
+If all the keys to be written for a transaction belong to the same region, then it can be committed in one phase commit (1PC), i.e., the trasaction is committed by only one RPC.
+
+Compared with Asynchronous Commit, 1PC has a similar effect of reducing latency. Also, because there are fewer RPCs, 1PC can better control resource usage. It is recommended to enable 1PC to optimize performance if the transaction if small enough (especially for single row transactions).
+
+Example:
+
+```go
+txn.SetEnable1PC(true)
+```
+
+## Transaction Priority
+
+`client-go` provides 3 kinds of priorities for transactions. After setting the corresponding priority, TiKV will segregate the tasks with different priorities and ensure the execution of high priority tasks first.
+
+In general, it is recommanded to use `Normal` (default value), `High` for critical transactions, and `Low` for transactions with no response time requirements.
+
+Example:
+
+```go
+txn.SetPriority(txnkv.PriorityHigh)
+snapshot.SetPriority(txnkv.PriorityLow)
+```
+
+## Skip Fill Cache
+
+TiKV automatically uses the memory cache of recently read data to speed up queries.
+
+If the transaction/snapshot is running a large, one-time query, the cache mechanism will have the opposite effect -- not only will the read data not be accessed again for a while, but the hot data that was in the cache may be moved out of the cache.
+
+To avoid this, client-go provides `SetNotFillCache` to disable caching data.
+
+``go
+snapshot.SetNotFillCache(true)
+txn.GetSnapshot().SetNotFillCache(true)
+```
+
+## Key Only
+
+Sometimes when scanning data, we only care about the key and not the value, in this case setting KeyOnly can somewhat reduce the network overhead and get performance optimization.
+
+When `KeyOnly` is set, `iter.Value()` will return nil results (instead of an error).
+
+```go
+snapshot.SetKeyOnly(true)
+txn.GetSnapshot().SetKeyOnly(true)
+```
+
+## Sampling
 
 ## Casual Consistency
 
