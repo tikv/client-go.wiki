@@ -47,7 +47,7 @@ If the transaction/snapshot is running a large, one-time query, the cache mechan
 
 To avoid this, client-go provides `SetNotFillCache` to disable caching data.
 
-``go
+```go
 snapshot.SetNotFillCache(true)
 txn.GetSnapshot().SetNotFillCache(true)
 ```
@@ -63,7 +63,16 @@ snapshot.SetKeyOnly(true)
 txn.GetSnapshot().SetKeyOnly(true)
 ```
 
-## Sampling
+##  Sampling Scan
+
+Sometimes we scan all the data to perform statistical analysis and the results do not need to be completely accurate. This is the case when sampling can be used to avoid too much IO pressure.
+
+The `snapshot.SetSampleStep()` function can control the sampling ratio. For example, `step=100` means that 1 record is returned every 99 records, which means that 1% of the data is sampled.
+
+```go
+snapshot.SetSampleStep(100)
+txn.GetSnapshot().SetSampleStep(100)
+```
 
 ## Casual Consistency
 
