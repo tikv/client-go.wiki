@@ -7,9 +7,9 @@ The `txnkv` package provides a transactional API against TiKV cluster.
 Information about a TiKV cluster can be found by the address of PD server. After starting a TiKV cluster successfully, we can use PD's address list to create a client to interact with it. The following code demonstrate the process of creating a txnkv client.
 
 ```go
-import "github.com/tikv/client-go/v2/tikv"
+import "github.com/tikv/client-go/v2/txnkv"
 
-client, err := tikv.NewTxnClient([]string{"127.0.0.1:2379"})
+client, err := txnkv.NewClient([]string{"127.0.0.1:2379"})
 ```
 
 ## Closing Client
