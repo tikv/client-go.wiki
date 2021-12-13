@@ -5,7 +5,7 @@
 ** [[TxnKV-Basic | Basic Operations]]
 ** [[TxnKV-Advanced | Advanced Operations]]
 ** [[Pessimistic-Lock | Pessimistic Lock]]
-** [[GC | Garbage Collection]]
+** [[Garbage-Collection | Garbage Collection]]
 ** [[Lock-Resolver | Lock Resolver]]
 ** [[Timestamps | Timestamps]]
 ** [[Delete-Range | Delete Range]]
