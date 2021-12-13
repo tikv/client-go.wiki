@@ -1,3 +1,5 @@
+# Failpoint
+
 `client-go` uses `pingcap/failpoint` for failpoint injections, which are mainly used for tests. 
 
 As a library, `client-go` expects the failpoints defined there can be triggered by external users. For this reason, the usage of failpoints in `client-go` differs from the official recommendation.

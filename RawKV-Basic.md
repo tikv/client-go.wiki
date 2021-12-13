@@ -1,4 +1,4 @@
-# Basic RawKV Operations
+# Basic RawKV API
 
 If you don't need transaction and multi-version support, you can consider using TiKV in the rawkv way, which usually has a faster response time.
 

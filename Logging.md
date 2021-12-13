@@ -1,3 +1,5 @@
+# Logging
+
 client-go uses `pingcap/log` for logging messages. `pingcap/log` internall adopts `go.uber.org/zap` as the logging framework.
 
 `pingcap/log` provides a set of global methods for configuring loggers. The easiest way is to create a logger with the `InitLogger` function, and then use ReplaceGlobals() to set the logger as a global logger.

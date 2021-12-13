@@ -1,3 +1,5 @@
+# Error Handling
+
 `client-go` may return some specific types of errors when executing commands, which usually need to be saved or exported by higher-level applications.
 
 We use the [pkg/errors](https://github.com/pkg/errors) library to define errors. Usually an error contains information of the call stack. Also an error may be formed as a error chain of several different types of errors. `pkg/errors` defines a variety of ways to check or format errors. You can refer to its documentation for more details.
