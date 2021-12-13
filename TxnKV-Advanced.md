@@ -26,6 +26,18 @@ Example:
 txn.SetEnable1PC(true)
 ```
 
+## Causal Consistency
+
+When async commit or 1PC is enabled, we can further redudce latency by omitting getting CommitTS from PD but using locally computed timestamp directly if the linear consistency constraint can be relaxed.
+
+The side effect of setting causal consistency is that there may be other concurrent transactions with larger timestamp than the current transaction, but cannot read the keys written by the current transaction.
+
+Example:
+
+```go
+txn.SetCausalConsistency(true)
+```
+
 ## Transaction Priority
 
 `client-go` provides 3 kinds of priorities for transactions. After setting the corresponding priority, TiKV will segregate the tasks with different priorities and ensure the execution of high priority tasks first.
@@ -74,8 +86,11 @@ snapshot.SetSampleStep(100)
 txn.GetSnapshot().SetSampleStep(100)
 ```
 
-## Casual Consistency
-
 ## Transaction Scopes
 
-## Delete Range
+In the case of cross-center deployment with local transaction enabled, you can use the `SetScope()` method to specify the scope where the transaction runs. Please refer the [document](https://docs.google.com/document/d/1EFulUkrGtva2Nsb-on3Hyji8635tmMZ0jCyMVzPCA9w/edit?usp=sharing)
+ for more details.
+
+```go
+txn.SetScope("zone1")
+```

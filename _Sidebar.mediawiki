@@ -8,6 +8,7 @@
 ** [[GC | Garbage Collection]]
 ** [[Lock-Resolver | Lock Resolver]]
 ** [[Timestamps | Timestamps]]
+** [[Delete-Range | Delete Range]]
 
 * '''RawKV API'''
 ** [[RawKV-Basic | Basic Operations]]
