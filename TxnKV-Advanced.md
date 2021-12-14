@@ -99,6 +99,8 @@ txn.SetScope("zone1")
 
 `txnkv` provides methods to control the behavior when the disk is full or almost full. The default behavior (`NotAllowedOnFull`) is to return an error when disk is full. You can change it to `AllowedOnAlmostFull` or `AllowedOnAlreadyFull` to allow the transaction to continue even if the disk is full or almost full.
 
+Note: this feature is supported by TiKV 5.3.0+. Setting the option will have no effect for old versions.
+
 ```go
 txn.SetDiskFullOpt(kvrpcpb.DiskFullOpt_AllowedOnAlreadyFull)
 ```
