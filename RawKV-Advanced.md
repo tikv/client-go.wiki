@@ -55,7 +55,7 @@ if ttl == nil {
 To avoid consuming a lot of resources for sending keys over the network, `rawkv` also supports `DeleteRange` to quickly delete all data in a range.
 
 ```go
-err := client.DeleteRange(context.Background(), "begin", "end")
+err := client.DeleteRange(context.Background(), []byte("begin"), []byte("end"))
 if err != nil {
     // ... handle error ...
 }
