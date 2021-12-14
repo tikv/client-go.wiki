@@ -29,6 +29,8 @@ Note that the TTL cleanup depends on the local clock of the tikv-server. It is n
 
 `GetKeyTTL` can be used to query the TTL of a key. The returned value is the left seconds of the TTL. If the key does not exist, it returns nil. If the key exists but has no TTL, it returns 0.
 
+Note: `BatchPut` with TTL is only supported by TiKV v5.3.0+. Old versions will ignore TTLs in the request.
+
 ```go
 err := client.PutWithTTL(context.TODO(), []byte("key"), []byte("value"), 10)
 if err != nil {
