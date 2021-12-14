@@ -1,1 +1,1 @@
-Feel free to help improving! Thanks :-)
+Feel free to help improving! Minor changes are also welcomed. Just simply click edit! Thanks :-)
