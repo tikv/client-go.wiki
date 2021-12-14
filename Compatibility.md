@@ -1,9 +1,9 @@
 # Compatibility
 
-Most of `client-go`'s features are compatible with TiKV above 5.0. There are a few features were introduced after 5.0, listed below.
+Most of `client-go`'s features are compatible with TiKV above v5.0. There are a few features were introduced after 5.0, listed below.
 
 | Feature | Required TiKV version |
 | --- | --- |
-| [Disk Full Option](https://github.com/tikv/client-go/wiki/TxnKV-Advanced#disk-full-option) | 5.3.0+ |
+| [Disk Full Option](https://github.com/tikv/client-go/wiki/TxnKV-Advanced#disk-full-option) | v5.3.0+ |
 
-For TiKV cluster before, we recommend to use client-go v1 instead.
+For TiKV cluster under v4.0, we recommend to use client-go v1 instead.
