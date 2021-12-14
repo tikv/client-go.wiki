@@ -94,3 +94,14 @@ In the case of cross-center deployment with local transaction enabled, you can u
 ```go
 txn.SetScope("zone1")
 ```
+
+## Delete Range
+
+To avoid consuming a lot of resources for sending keys over the network, `txnkv` also supports `DeleteRange` to quickly delete all data in a range. Notice that this API does not keep recent MVCC versions, but deletes all keys in the range immediately.
+
+```go
+completeRegions, err := client.DeleteRange(context.Background(), []byte("begin"), []byte("end"), 4)
+if err != nil {
+    // ... handle error ...
+}
+```

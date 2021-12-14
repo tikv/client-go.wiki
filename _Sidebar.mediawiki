@@ -7,7 +7,6 @@
 ** [[Pessimistic-Lock | Pessimistic Lock]]
 ** [[Garbage-Collection | Garbage Collection]]
 ** [[Timestamps | Timestamps]]
-** [[Delete-Range | Delete Range]]
 
 * '''RawKV API'''
 ** [[RawKV-Basic | Basic Operations]]
