@@ -95,6 +95,14 @@ In the case of cross-center deployment with local transaction enabled, you can u
 txn.SetScope("zone1")
 ```
 
+## Disk Full Option
+
+`txnkv` provides methods to control the behavior when the disk is full or almost full. The default behavior (`NotAllowedOnFull`) is to return an error when disk is full. You can change it to `AllowedOnAlmostFull` or `AllowedOnAlreadyFull` to allow the transaction to continue even if the disk is full or almost full.
+
+```go
+txn.SetDiskFullOpt(kvrpcpb.DiskFullOpt_AllowedOnAlreadyFull)
+```
+
 ## Delete Range
 
 To avoid consuming a lot of resources for sending keys over the network, `txnkv` also supports `DeleteRange` to quickly delete all data in a range. Notice that this API does not keep recent MVCC versions, but deletes all keys in the range immediately.
