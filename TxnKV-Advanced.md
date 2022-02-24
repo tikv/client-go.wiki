@@ -118,4 +118,4 @@ if err != nil {
 
 ### Known Issue
 
-- It is not supported to use `nil` as endKey of delete range.
+- It is not supported to use `nil` as endKey of delete range. (#428)
