@@ -115,3 +115,7 @@ if err != nil {
     // ... handle error ...
 }
 ```
+
+### Known Issue
+
+- It is not supported to use `nil` as endKey of delete range.
