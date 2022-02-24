@@ -118,4 +118,4 @@ if err != nil {
 
 ### Known Issue
 
-- It is not supported to use `nil` as endKey of delete range. (#428)
+- It is not supported to use `nil` as endKey of delete range. ([#428](https://github.com/tikv/client-go/issues/428))
