@@ -138,10 +138,7 @@ ts, err := client.CurrentTimestamp("global")
 if err != nil {
     // ... handle error ...
 }
-snapshot, err := client.GetSnapshot(ts)
-if err != nil {
-    // ... handle error ...
-}
+snapshot := client.GetSnapshot(ts)
 v, err := snapshot.Get(context.TODO(), []byte("foo"))
 // ... handle Get result ...
 ```
