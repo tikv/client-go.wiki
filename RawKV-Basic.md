@@ -20,6 +20,23 @@ if err != nil {
 }
 ```
 
+### Create Client for [TiKV API V2](https://tikv.org/docs/dev/concepts/explore-tikv-features/api-v2/)
+
+**Note: client-go >= v2.0.2 is required**
+
+```go
+import (
+    "github.com/pingcap/kvproto/pkg/kvrpcpb"
+    "github.com/tikv/client-go/v2/rawkv"
+)
+
+client, err := rawkv.NewClientWithOpts(context.TODO(), []string{"127.0.0.1:2379"},
+    rawkv.WithAPIVersion(kvrpcpb.APIVersion_V2))
+if err != nil {
+    // ... handle error ...
+}
+```
+
 ## Closing Client
 
 When you are done with a client, you need to gracefully close the client to finish pending tasks and terminate all background jobs.
@@ -38,12 +55,17 @@ if err := client.Close(); err != nil {
 
 `RawKV` provides `Get`, `Put` and `Delete` methods to read and write a single key.
 
+> NOTE: please compare return value of `Get` with `nil` to check whether the key is found or not. `len(value)==0` can not distinguish the key is not found, or the value is an empty byte slice.
+
 Example:
 
 ```go
 v, err := client.Get(context.TODO(), []byte("key"))
 if err != nil {
     // ... handle error ...
+}
+if v == nil {
+    // ... handle not found ...
 }
 // ... handle value v ...
 
@@ -69,7 +91,7 @@ if err != nil {
 }
 // ... handle keys, values ...
 
-keys, values, err := client.ReverseScan(context.TODO(), []byte("begin"), []byte("end"), 10)
+keys, values, err := client.ReverseScan(context.TODO(), []byte("end"), []byte("begin"), 10)
 if err != nil {
     // ... handle error ...
 }
@@ -87,7 +109,7 @@ if err != nil {
 }
 // ... handle values ...
 
-err = client.BatchPut(context.TODO(), [][]byte{[]byte("key1"), []byte("key2")}, [][]byte{[]byte("value1"), []byte("value2")}, nil)
+err = client.BatchPut(context.TODO(), [][]byte{[]byte("key1"), []byte("key2")}, [][]byte{[]byte("value1"), []byte("value2")})
 if err != nil {
     // ... handle error ...
 }
