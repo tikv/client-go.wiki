@@ -1,6 +1,7 @@
 '''Contents'''
 * [[Home | Client-Go Wiki]]
 * [[Compatibility | Compatibility]]
+* [[API V2 | API V2]]
 
 * '''Transactional API'''
 ** [[TxnKV-Basic | Basic Operations]]
